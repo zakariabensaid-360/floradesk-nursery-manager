@@ -27,14 +27,14 @@ export function createWeatherCard(weather) {
   rainBadge.className = weather.isRaining
     ? 'inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700'
     : 'inline-flex items-center gap-1 rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600';
-  rainBadge.textContent = weather.isRaining ? '🌧️ Raining' : '🚫 No Rain';
+  rainBadge.textContent = weather.isRaining ? ' Raining' : ' No Rain';
 
   // Sun Badge
   const sunBadge = document.createElement('span');
   sunBadge.className = weather.isSunny
     ? 'inline-flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700'
     : 'inline-flex items-center gap-1 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600';
-  sunBadge.textContent = weather.isSunny ? '☀️ Sunny' : '☁️ No Sun';
+  sunBadge.textContent = weather.isSunny ? ' Sunny' : ' No Sun';
 
   badgesGroup.appendChild(rainBadge);
   badgesGroup.appendChild(sunBadge);
