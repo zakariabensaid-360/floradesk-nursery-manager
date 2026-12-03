@@ -1,4 +1,3 @@
-import axios from "axios";
 import plants from "./plants.json";
 import { renderCards } from "./utilities/renderCards";
 import { updateStatistics } from "./utilities/updateStatistics";
@@ -7,7 +6,6 @@ import WeatherAPI from "./api/WeatherApi";
 const cards = document.getElementById("cards");
 
 // Render cards
-
 
 renderCards(plants);
 
@@ -18,11 +16,13 @@ const closeBtn = document.getElementById("close-modal");
 const form = document.getElementById("plant-form");
 
 openBtn.addEventListener("click", () => {
-  modal.removeAttribute("hidden")
-  modal.showModal()});
+  modal.removeAttribute("hidden");
+  modal.showModal();
+});
 closeBtn.addEventListener("click", () => {
-  modal.toggleAttribute("hidden")
-  modal.close()});
+  modal.toggleAttribute("hidden");
+  modal.close();
+});
 
 // Image upload
 const upload = document.getElementById("upload");
@@ -58,36 +58,31 @@ const fields = {
     input: document.getElementById("name-input"),
     error: document.getElementById("name-error"),
     message: "Please enter a valid plant name.",
-    validate: (value) =>
-      /^[\p{L}]+(?:[ '-][\p{L}]+)*$/u.test(value.trim()),
+    validate: (value) => /^[\p{L}]+(?:[ '-][\p{L}]+)*$/u.test(value.trim()),
   },
   scientificName: {
     input: document.getElementById("scientific-name-input"),
     error: document.getElementById("scientific-name-error"),
     message: "Please enter a valid scientific name.",
-    validate: (value) =>
-      /^[\p{L}]+(?:[ -][\p{L}]+)*$/u.test(value.trim()),
+    validate: (value) => /^[\p{L}]+(?:[ -][\p{L}]+)*$/u.test(value.trim()),
   },
   category: {
     input: document.getElementById("category-input"),
     error: document.getElementById("category-error"),
     message: "Please enter a valid category.",
-    validate: (value) =>
-      /^[\p{L}]+(?:[ '-][\p{L}]+)*$/u.test(value.trim()),
+    validate: (value) => /^[\p{L}]+(?:[ '-][\p{L}]+)*$/u.test(value.trim()),
   },
   exposition: {
     input: document.getElementById("exposition-input"),
     error: document.getElementById("exposition-error"),
     message: "Please enter a valid exposition.",
-    validate: (value) =>
-      /^[\p{L}]+(?:[ '-][\p{L}]+)*$/u.test(value.trim()),
+    validate: (value) => /^[\p{L}]+(?:[ '-][\p{L}]+)*$/u.test(value.trim()),
   },
   watering: {
     input: document.getElementById("watering-input"),
     error: document.getElementById("watering-error"),
     message: "Please enter a valid watering description.",
-    validate: (value) =>
-      /^[\p{L}]+(?:[ '-][\p{L}]+)*$/u.test(value.trim()),
+    validate: (value) => /^[\p{L}]+(?:[ '-][\p{L}]+)*$/u.test(value.trim()),
   },
   quantity: {
     input: document.getElementById("quantity-input"),
@@ -120,13 +115,11 @@ function validateField(field) {
 }
 
 //Stats updatee
-updateStatistics(plants)
+updateStatistics(plants);
 
 // Validate while typing
 form.addEventListener("input", (e) => {
-  const field = Object.values(fields).find(
-    (field) => field.input === e.target
-  );
+  const field = Object.values(fields).find((field) => field.input === e.target);
 
   if (field) validateField(field);
 });
@@ -169,12 +162,10 @@ form.addEventListener("submit", (e) => {
   base64Image = "";
 
   // Reset image preview
-  
+
   const preview = label.querySelector("img");
   if (preview) {
-
     preview.remove();
-
   }
 
   // Reset errors
@@ -186,35 +177,50 @@ form.addEventListener("submit", (e) => {
   modal.close();
 });
 
-
 cards.addEventListener("click", (e) => {
   const card = e.target.closest("article");
   if (!card) return;
   const button = e.target.closest("button");
   if (!button) return;
-  const action =  button.dataset.action
-  const cardID = card.dataset.id
-  if(action == "edit") {
-    
-  } else if(action == "delete") {
-    card.remove()
-    const index = plants.plants.findIndex((plant) => plant.id == cardID)
-    plants.plants.splice(index, 1)
-    updateStatistics(plants)
+  const action = button.dataset.action;
+  const cardID = card.dataset.id;
+  if (action == "edit") {
+  } else if (action == "delete") {
+    card.remove();
+    const index = plants.plants.findIndex((plant) => plant.id == cardID);
+    plants.plants.splice(index, 1);
+    updateStatistics(plants);
   }
-
 });
 
+const plantSearch = document.getElementById("filter-plant");
 
+plantSearch.addEventListener("input", (e) => {
+  const value = plantSearch.value;
+  const filtered = plants.plants.filter((plant) =>
+    plant.name.toLocaleLowerCase().includes(value.toLocaleLowerCase()),
+  );
+  console.log(filtered);
+  renderCards({ plants: filtered });
+});
+
+const weatherSub = document.getElementById("weather-submit");
 const WeatherCard = document.getElementById("weather-card");
 const WeatherSearch = document.getElementById("weather-search");
-
-async function test() {
-  const data = await WeatherAPI("nador")
-  const card = createWeatherCard(data)
-  WeatherCard.append(card);
-}
-
-WeatherSearch.addEventListener("input", (e) => {
-  test(e.target.value)
+weatherSub.addEventListener("click", async (e) => {
+  e.preventDefault()
+  try {
+    WeatherCard.replaceChildren()
+    WeatherCard.textContent = "loading..."
+    const data = await WeatherAPI(WeatherSearch.value.toLocaleLowerCase());
+    const card = createWeatherCard(data);
+    WeatherCard.replaceChildren()
+    WeatherCard.append(card);
+  } catch (error) {
+    alert(error)
+  }
 });
+
+
+
+
