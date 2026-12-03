@@ -88,28 +88,24 @@
       </section>
     </div>
     <section class="flex flex-col px-8 py-4 gap-4">
-       <form class="flex flex-col gap-2">
-          <label for="weather-search" class="font-bold">Weather Search</label>
-          <div class="flex gap-2 flex-1">
-            <input
-              id="weather-search"
-              class="flex-1 border px-2 py-1 rounded-2xl"
-              placeholder="search for any plant you want"
-            />
-            <button
-              class="bg-green-500 font-bold text-white px-2 py-1 rounded-2xl"
-            >
-              reset
-            </button>
-          </div>
-        </form>
-
-      <div id="weather-card" class="grid grid-cols-1 md:grid-cols-2">
-
-    
-        
-      </div>
-
+      <form class="flex flex-col gap-2">
+        <label for="weather-search" class="font-bold">Weather Search</label>
+        <div class="flex gap-2 flex-1">
+          <input
+            id="weather-search"
+            class="flex-1 border px-2 py-1 rounded-2xl"
+            placeholder="search for any plant you want"
+          />
+          <button
+            id="weather-submit"
+            class="bg-green-500 font-bold text-white px-2 py-1 rounded-2xl"
+          >
+            search
+          </button>
+        </div>
+      </form>
+      
+      <div id="weather-card" class="flex justify-center items-center"></div>
     </section>
     <div>
       <section class="flex flex-col px-8 py-4 gap-4">
@@ -122,11 +118,16 @@
               class="flex-1 border px-2 py-1 rounded-2xl"
               placeholder="search for any plant you want"
             />
-            <button
-              class="bg-green-500 font-bold text-white px-2 py-1 rounded-2xl"
-            >
-              reset
-            </button>
+            <div>
+              <select id="plant-catg" class=" px-2 py-1 border  rounded-2xl border-green-500">
+                <option>category</option>
+              </select>
+              <button
+                class="bg-green-500 font-bold text-white px-2 py-1 rounded-2xl"
+              >
+                reset
+              </button>
+            </div>
           </div>
         </form>
 
