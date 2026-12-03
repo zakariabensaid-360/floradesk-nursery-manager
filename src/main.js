@@ -4,9 +4,21 @@ import { updateStatistics } from "./utilities/updateStatistics";
 import createWeatherCard from "./components/createWeatherCard";
 import WeatherAPI from "./api/WeatherApi";
 const cards = document.getElementById("cards");
-
+const PlantCatg =  document.getElementById("plant-catg")
 // Render cards
+const seenCategories = new Set();
 
+plants.plants.forEach((p) => {
+  const category = p.category?.trim();
+  if (!category || seenCategories.has(category)) return;
+
+  seenCategories.add(category);
+
+  const option = document.createElement("option");
+  option.value = category;
+  option.textContent = category;
+  PlantCatg.append(option);
+});
 renderCards(plants);
 
 // Modal
@@ -213,6 +225,15 @@ weatherSub.addEventListener("click", async (e) => {
     WeatherCard.replaceChildren()
     WeatherCard.textContent = "loading..."
     const data = await WeatherAPI(WeatherSearch.value.toLocaleLowerCase());
+
+    if(data.isRaining && data.isSunny) {
+      
+    }
+    if(data.isSunny) {
+
+    } else if(data.isRaining) {
+
+    }  
     const card = createWeatherCard(data);
     WeatherCard.replaceChildren()
     WeatherCard.append(card);
