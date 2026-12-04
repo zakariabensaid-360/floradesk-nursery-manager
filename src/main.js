@@ -3,17 +3,16 @@ import { renderCards } from "./utilities/renderCards";
 import { updateStatistics } from "./utilities/updateStatistics";
 import createWeatherCard from "./components/createWeatherCard";
 import WeatherAPI from "./api/WeatherApi";
+import createWeatherCardSkeleton from "./components/createWeatherCardSkeleton";
 const cards = document.getElementById("cards");
-const PlantCatg =  document.getElementById("plant-catg")
-// Render cards
+const PlantCatg = document.getElementById("plant-catg");
 const seenCategories = new Set();
-
+let editingMode = false
+let i = null;
 plants.plants.forEach((p) => {
   const category = p.category?.trim();
   if (!category || seenCategories.has(category)) return;
-
   seenCategories.add(category);
-
   const option = document.createElement("option");
   option.value = category;
   option.textContent = category;
@@ -34,6 +33,8 @@ openBtn.addEventListener("click", () => {
 closeBtn.addEventListener("click", () => {
   modal.toggleAttribute("hidden");
   modal.close();
+  if(editingMode) editingMode = false;
+  form.reset()
 });
 
 // Image upload
@@ -162,8 +163,12 @@ form.addEventListener("submit", (e) => {
     price: Number(fields.price.input.value),
     image: base64Image,
   };
-
-  // Add plant at the beginning
+if(editingMode) {
+  plants.plants[i] = newPlant;
+  renderCards(plants)
+  updateStatistics(plants)
+} else {
+// Add plant at the beginning
   plants.plants.unshift(newPlant);
 
   // Render updated cards
@@ -187,6 +192,8 @@ form.addEventListener("submit", (e) => {
   });
 
   modal.close();
+}
+  
 });
 
 cards.addEventListener("click", (e) => {
@@ -196,8 +203,28 @@ cards.addEventListener("click", (e) => {
   if (!button) return;
   const action = button.dataset.action;
   const cardID = card.dataset.id;
-  if (action == "edit") {
-  } else if (action == "delete") {
+if (action == "edit") {
+    modal.removeAttribute("hidden");
+    modal.showModal();
+    editingMode = true
+    const index = plants.plants.findIndex(p => p.id == cardID);
+    i= index
+    const objData = plants.plants[index];
+
+    const DataForm = new FormData(form);
+
+    for (const [key] of DataForm) {
+        if (key == "image") continue;
+
+        const input = form.elements.namedItem(key);
+
+        if (input) {
+            input.value = objData[key] ?? "";
+        }
+    }
+
+    
+} else if (action == "delete") {
     card.remove();
     const index = plants.plants.findIndex((plant) => plant.id == cardID);
     plants.plants.splice(index, 1);
@@ -220,28 +247,22 @@ const weatherSub = document.getElementById("weather-submit");
 const WeatherCard = document.getElementById("weather-card");
 const WeatherSearch = document.getElementById("weather-search");
 weatherSub.addEventListener("click", async (e) => {
-  e.preventDefault()
+  e.preventDefault();
   try {
-    WeatherCard.replaceChildren()
-    WeatherCard.textContent = "loading..."
+    WeatherCard.replaceChildren();
+    WeatherCard.append(createWeatherCardSkeleton())
     const data = await WeatherAPI(WeatherSearch.value.toLocaleLowerCase());
 
-    if(data.isRaining && data.isSunny) {
-      
+    if (data.isRaining && data.isSunny) {
     }
-    if(data.isSunny) {
-
-    } else if(data.isRaining) {
-
-    }  
+    if (data.isSunny) {
+    } else if (data.isRaining) {
+    }
     const card = createWeatherCard(data);
-    WeatherCard.replaceChildren()
+    WeatherCard.replaceChildren();
     WeatherCard.append(card);
   } catch (error) {
-    alert(error)
+    WeatherCard.textContent = error;
+
   }
 });
-
-
-
-
