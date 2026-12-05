@@ -1,24 +1,25 @@
-import plants from "./plants.json";
+//  getting the utilities
 import { renderCards } from "./utilities/renderCards";
 import { updateStatistics } from "./utilities/updateStatistics";
+import { sortAlphabete } from "./utilities/sortAlphabete";
+import { sortPrice } from "./utilities/sortPrice";
+// getting the components
 import createWeatherCard from "./components/createWeatherCard";
-import WeatherAPI from "./api/WeatherApi";
 import createWeatherCardSkeleton from "./components/createWeatherCardSkeleton";
-const cards = document.getElementById("cards");
-const PlantCatg = document.getElementById("plant-catg");
-const seenCategories = new Set();
+// getting the apis && data pants
+import WeatherAPI from "./api/WeatherApi";
+import plants from "./plants.json"
+import { appendCategorys } from "./utilities/appendCategorys";
+import { FetchPlantsApi } from "./api/FetchPlantsApi";
+
 let editingMode = false
 let i = null;
-plants.plants.forEach((p) => {
-  const category = p.category?.trim();
-  if (!category || seenCategories.has(category)) return;
-  seenCategories.add(category);
-  const option = document.createElement("option");
-  option.value = category;
-  option.textContent = category;
-  PlantCatg.append(option);
-});
+
+
+appendCategorys(plants.plants)
 renderCards(plants);
+updateStatistics(plants);
+
 
 // Modal
 const modal = document.getElementById("modal");
@@ -127,8 +128,7 @@ function validateField(field) {
   return isValid;
 }
 
-//Stats updatee
-updateStatistics(plants);
+
 
 // Validate while typing
 form.addEventListener("input", (e) => {
@@ -231,17 +231,52 @@ if (action == "edit") {
     updateStatistics(plants);
   }
 });
-
 const plantSearch = document.getElementById("filter-plant");
+const category = document.getElementById("sort-catg");
+const price = document.getElementById("sort-price");
+const alpha = document.getElementById("sort-alpha");
 
-plantSearch.addEventListener("input", (e) => {
-  const value = plantSearch.value;
-  const filtered = plants.plants.filter((plant) =>
-    plant.name.toLocaleLowerCase().includes(value.toLocaleLowerCase()),
-  );
-  console.log(filtered);
+function filterAndRenderPlants() {
+  let filtered = [...plants.plants];
+
+  // 1. Search by plant name
+  const value = plantSearch.value.toLowerCase();
+
+  if (value) {
+    filtered = filtered.filter((plant) =>
+      plant.name.toLowerCase().includes(value)
+    );
+  }
+
+  // 2. Sort alphabetically
+  if (alpha.value) {
+    filtered = sortAlphabete(filtered, alpha.value);
+  }
+
+  // 3. Sort by price
+  if (price.value) {
+    filtered = sortPrice(filtered, price.value);
+  }
+
+  // 4. Filter by category
+  if (category.value) {
+    filtered = filtered.filter((plant) =>
+      plant.category === category.value
+    );
+  }
+
+  // 5. Render filtered plants
   renderCards({ plants: filtered });
-});
+}
+
+// Trigger when search input changes
+plantSearch.addEventListener("input", filterAndRenderPlants);
+
+// Trigger when sorting/filtering selects change
+category.addEventListener("change", filterAndRenderPlants);
+price.addEventListener("change", filterAndRenderPlants);
+alpha.addEventListener("change", filterAndRenderPlants);
+
 
 const weatherSub = document.getElementById("weather-submit");
 const WeatherCard = document.getElementById("weather-card");
@@ -252,17 +287,14 @@ weatherSub.addEventListener("click", async (e) => {
     WeatherCard.replaceChildren();
     WeatherCard.append(createWeatherCardSkeleton())
     const data = await WeatherAPI(WeatherSearch.value.toLocaleLowerCase());
-
-    if (data.isRaining && data.isSunny) {
-    }
-    if (data.isSunny) {
-    } else if (data.isRaining) {
-    }
     const card = createWeatherCard(data);
     WeatherCard.replaceChildren();
     WeatherCard.append(card);
   } catch (error) {
+    WeatherCard.replaceChildren()
     WeatherCard.textContent = error;
-
   }
 });
+
+
+
