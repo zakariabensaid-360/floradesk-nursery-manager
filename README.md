@@ -1,51 +1,46 @@
-
 # 🌿 FloraDesk — Nursery Manager
 
-**FloraDesk** is a modern, responsive nursery management application designed to simplify plant inventory management and weather monitoring. It provides nursery staff with an intuitive dashboard to manage plant collections, track stock levels, monitor inventory value, and access real-time weather information to support better plant care decisions.
+**FloraDesk** is a responsive nursery management application for maintaining a plant catalog and checking local weather conditions. It provides nursery staff with tools to manage plant details, monitor inventory, and get simple weather-based care guidance.
 
-Built with **Vanilla JavaScript, Vite, and Tailwind CSS 4**, FloraDesk offers a lightweight and efficient user experience without relying on frontend frameworks or a backend server.
+Built with **Vanilla JavaScript, Vite, and Tailwind CSS 4**, FloraDesk runs in the browser without a frontend framework or a custom backend.
 
 ---
 
 ## ✨ Features
 
 ### 🌱 Plant Inventory Management
-- **Add Plants:** Create new plant records with detailed information.
-- **Edit Plants:** Update existing plant information through a modal form.
-- **Delete Plants:** Remove plants from the inventory.
-- **Image Upload:** Upload and preview plant images using Base64 data URLs.
-- **Dynamic Rendering:** Display plant information through reusable JavaScript components.
+- **Create plants:** Add plants with common and scientific names, category, light exposure, watering needs, quantity, price, and an image.
+- **Edit plants:** Update an existing plant from the inventory card.
+- **Delete plants:** Remove a plant after confirming the action.
+- **Image preview:** Select an image and preview it in the form; images are converted to Base64 data URLs.
+- **Critical-stock badges:** Highlight plants with five or fewer units.
 
-### 🔎 Search & Filtering
-- Search plants by their common name.
-- Filter the catalog by plant category.
-- Dynamically generate category options based on the inventory.
+### 🔎 Catalog Search, Filtering & Sorting
+- Search the catalog by plant name.
+- Filter plants by category, with category choices populated from the catalog.
+- Sort alphabetically from A to Z or Z to A.
+- Sort by price from high to low or low to high.
 
 ### 📊 Inventory Dashboard
-- Track the total number of plant species.
-- Monitor total available plant units.
-- Identify critical stock levels.
-- Calculate estimated inventory value in Moroccan Dirhams (DH).
-- Display warning badges for plants with five units or fewer.
+- Track the total number of plant species and units in stock.
+- Monitor the number of plants at critical stock levels.
+- See estimated inventory value in Moroccan Dirhams (DH), calculated from quantity and price.
+- Dashboard figures update when the inventory changes.
 
 ### 🌤️ Weather Monitoring
-- Search for weather conditions by city.
-- Retrieve current weather information using Open-Meteo.
-- Display temperature, wind speed, rainfall, and cloud cover.
-- Identify daytime and nighttime conditions.
-- Provide basic plant-care recommendations based on rain and sunlight.
-- Display loading skeletons while weather data is being retrieved.
+- Search for a city and retrieve current weather from the Open-Meteo geocoding and forecast APIs.
+- Display current temperature, wind speed, and rain/sun conditions.
+- Show a loading skeleton while weather information is being retrieved.
+- Provide a basic plant-care note based on current conditions.
 
 ### ✅ Form Validation
-- Validate user input in real time.
-- Use regular expressions to validate text fields.
+- Validate plant details as they are entered and again when the form is submitted.
+- Use regular expressions to validate text fields and numeric checks for quantity and price.
 - Display inline validation feedback.
-- Validate form data again before submission.
 
-### 📱 Responsive Design
-- Responsive interface for desktop, tablet, and mobile devices.
-- Modern styling powered by Tailwind CSS 4.
-- Clean and intuitive user experience.
+### 📱 Responsive Interface
+- Responsive layouts for desktop, tablet, and mobile screens.
+- Tailwind CSS 4 utility styling and accessible status regions for dynamic content.
 
 ---
 
@@ -53,15 +48,15 @@ Built with **Vanilla JavaScript, Vite, and Tailwind CSS 4**, FloraDesk offers a 
 
 | Technology | Purpose |
 |---|---|
-| HTML5 | Application structure and modal dialogs |
-| CSS3 | Custom styling |
+| HTML5 | Application structure and modal dialog |
+| CSS3 | Styling entry point and custom styles |
 | Tailwind CSS 4 | Utility-first styling and responsive design |
-| Vanilla JavaScript (ES Modules) | Application logic and DOM manipulation |
+| Vanilla JavaScript (ES Modules) | Application logic and DOM updates |
 | Vite 8 | Development server and production builds |
-| Axios | HTTP requests and API communication |
-| Open-Meteo API | City geocoding and weather information |
+| Axios | HTTP requests to weather services |
+| Open-Meteo API | City geocoding and current weather data |
 
-No frontend framework or backend is required. The application runs entirely in the browser using JavaScript modules and public weather APIs.
+No frontend framework or custom backend is required. Weather data is requested from public Open-Meteo endpoints, which do not require an API key.
 
 ---
 
@@ -69,28 +64,25 @@ No frontend framework or backend is required. The application runs entirely in t
 
 ```text
 floradesk-nursery-manager/
-│
 ├── public/
 │   └── favicon.ico
-│
 ├── src/
 │   ├── api/
 │   │   └── WeatherApi.js
-│   │
 │   ├── components/
 │   │   ├── createPlantCard.js
 │   │   ├── createWeatherCard.js
 │   │   └── createWeatherCardSkeleton.js
-│   │
 │   ├── utilities/
+│   │   ├── appendCategorys.js
 │   │   ├── renderCards.js
+│   │   ├── sortAlphabete.js
+│   │   ├── sortPrice.js
 │   │   ├── updateStatistics.js
 │   │   └── ValidateForm.js
-│   │
 │   ├── main.js
 │   ├── plants.json
 │   └── style.css
-│
 ├── index.html
 ├── package.json
 ├── package-lock.json
@@ -102,64 +94,34 @@ floradesk-nursery-manager/
 
 ## 🚀 Getting Started
 
-Follow these instructions to run FloraDesk locally.
-
 ### Prerequisites
-
-Make sure you have installed:
 
 - [Node.js](https://nodejs.org/) (version 20 or later)
 - [npm](https://www.npmjs.com/)
 
-### 1. Clone the Repository
+### Install and run
 
 ```bash
 git clone https://github.com/zakariabensaid-360/floradesk-nursery-manager.git
-```
-
-### 2. Navigate to the Project Directory
-
-```bash
 cd floradesk-nursery-manager
-```
-
-### 3. Switch to the Development Branch
-
-```bash
 git switch development
-```
-
-### 4. Install Dependencies
-
-```bash
 npm install
-```
-
-### 5. Start the Development Server
-
-```bash
 npm run dev
 ```
 
-Open the local URL provided by Vite, usually:
-
-```text
-http://localhost:5173
-```
+Open the local URL printed by Vite, usually `http://localhost:5173`.
 
 ---
 
 ## 📦 Production Build
 
-Generate an optimized production build:
+Create an optimized production build:
 
 ```bash
 npm run build
 ```
 
-The generated files will be available in the `dist/` directory.
-
-Preview the production build locally:
+The generated files are placed in the `dist/` directory. To preview the build locally:
 
 ```bash
 npm run preview
@@ -169,80 +131,55 @@ npm run preview
 
 ## 📖 How to Use
 
-1. **Add a Plant:** Click the "Add a plant" button to open the inventory form.
-2. **Enter Plant Details:** Provide the plant name, scientific name, category, light exposure, watering requirements, quantity, and price.
-3. **Upload an Image:** Optionally select an image to preview and associate with the plant.
-4. **Manage Inventory:** Use the Edit and Delete actions available on each plant card.
-5. **Search & Filter:** Find plants by name or filter the catalog by category.
-6. **Monitor Statistics:** Check inventory totals, stock alerts, and estimated inventory value.
-7. **Check the Weather:** Enter a city name to retrieve current weather conditions and receive basic plant-care guidance.
+1. Click **Add a plant** to open the plant form.
+2. Enter the plant's names, category, light exposure, watering needs, quantity, and price; choose an image if desired.
+3. Submit the form to add the plant to the catalog.
+4. Use **Edit** or **Delete** on a plant card to manage its record.
+5. Search by plant name, select a category, and use the alphabetical or price controls to refine the catalog.
+6. Review the dashboard for inventory totals, critical stock, and estimated value.
+7. Enter a city in **Weather Search** to see current conditions and a basic care recommendation.
 
 ---
 
 ## 🌦️ Weather API Integration
 
-FloraDesk uses the public [Open-Meteo API](https://open-meteo.com/) to retrieve weather information without requiring an API key.
+FloraDesk uses the public [Open-Meteo API](https://open-meteo.com/) without an API key.
 
-### 1. Geocoding API
+1. The geocoding endpoint resolves a city name to coordinates:
+   `https://geocoding-api.open-meteo.com/v1/search`
+2. The forecast endpoint retrieves current temperature, wind speed, rain, day/night status, and cloud cover:
+   `https://api.open-meteo.com/v1/forecast`
 
-Resolves the entered city name into geographic coordinates (latitude and longitude).
-
-```text
-https://geocoding-api.open-meteo.com/v1/search
-```
-
-### 2. Forecast API
-
-Uses the retrieved coordinates to request current weather conditions, including:
-
-- Temperature
-- Wind speed
-- Rainfall
-- Cloud cover
-- Day/night status
-
-```text
-https://api.open-meteo.com/v1/forecast
-```
-
-Weather requests are handled through Axios in `src/api/WeatherApi.js`.
+Weather requests are implemented in `src/api/WeatherApi.js` using Axios. The application uses current rain, daylight, and cloud-cover values to determine the weather state shown in the care note.
 
 ---
 
 ## 📝 Development Notes
 
-- Plant inventory data is initially loaded from `src/plants.json`.
-- Inventory changes are stored in browser memory and reset after a page reload.
-- New plant IDs are generated using `Date.now()`.
-- Uploaded images are converted into Base64 data URLs using the `FileReader` API.
-- Inventory value is calculated using `quantity × price`.
-- All inventory values are displayed in Moroccan Dirhams (DH).
-- Critical stock is defined as a quantity less than or equal to five units.
-- Category filter options are generated dynamically from the initial inventory.
-- Weather information is retrieved from public Open-Meteo endpoints.
+- Initial inventory is loaded from `src/plants.json`.
+- Inventory changes are held in browser memory and reset when the page is reloaded; persistent storage is not currently implemented.
+- New plant IDs are generated with `Date.now()`.
+- Uploaded images are read as Base64 data URLs using the browser `FileReader` API.
+- Inventory value is calculated as `quantity × price` and displayed in DH.
+- Critical stock means a quantity of five units or fewer.
+- Category filter options are populated from the current inventory.
 
 ---
 
 ## 🔮 Future Improvements
 
-- [ ] Persistent inventory storage using Local Storage or a database.
-- [ ] User authentication and role-based access.
-- [ ] Plant stock history and inventory tracking.
-- [ ] Advanced filtering and sorting options.
-- [ ] Detailed plant-care recommendations.
-- [ ] Weather forecasts for upcoming days.
-- [ ] Dashboard charts and inventory analytics.
+- [ ] Persist inventory with Local Storage or a database.
+- [ ] Add user authentication and role-based access.
+- [ ] Track plant stock history.
+- [ ] Add detailed plant-care recommendations and multi-day weather forecasts.
+- [ ] Add dashboard charts and inventory analytics.
 - [ ] Export inventory data to CSV or PDF.
 
 ---
 
 ## 📄 License
 
-This project is licensed under the **MIT License**.
-
-You are free to use, modify, distribute, and contribute to this project under the terms of the MIT License.
-
-See the [LICENSE](LICENSE) file for more information.
+This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for details.
 
 ---
 
