@@ -10,7 +10,6 @@ import createWeatherCardSkeleton from "./components/createWeatherCardSkeleton";
 import WeatherAPI from "./api/WeatherApi";
 import plants from "./plants.json"
 import { appendCategorys } from "./utilities/appendCategorys";
-import { FetchPlantsApi } from "./api/FetchPlantsApi";
 
 let editingMode = false
 let i = null;
@@ -166,12 +165,16 @@ form.addEventListener("submit", (e) => {
 if(editingMode) {
   plants.plants[i] = newPlant;
   renderCards(plants)
+  appendCategorys(plants.plants)
   updateStatistics(plants)
+   modal.close();
 } else {
 // Add plant at the beginning
   plants.plants.unshift(newPlant);
 
   // Render updated cards
+  updateStatistics(plants)
+  appendCategorys(plants.plants)
   renderCards(plants);
 
   // Reset everything
@@ -225,11 +228,19 @@ if (action == "edit") {
 
     
 } else if (action == "delete") {
+    const confirmDelete = confirm("Are you sure you want to delete this plant?");
+
+    if (!confirmDelete) return;
+
     card.remove();
+
     const index = plants.plants.findIndex((plant) => plant.id == cardID);
+
     plants.plants.splice(index, 1);
+
     updateStatistics(plants);
-  }
+    appendCategorys(plants.plants);
+}
 });
 const plantSearch = document.getElementById("filter-plant");
 const category = document.getElementById("sort-catg");
