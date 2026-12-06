@@ -5,306 +5,409 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link href="/src/style.css" rel="stylesheet" />
-    <title>floradesk-nursery-manager</title>
+    <title>Floradesk — Nursery Manager</title>
   </head>
-  <body>
-    <header class="flex px-8 py-2 bg-green-600 mb-4 justify-between">
-      <h1 class="text-3xl font-bold text-white">Floradesk</h1>
-      <button
-        id="open-modal"
-        class="text-black font-semibold bg-white px-2 py-1 rounded-2xl hover:bg-gray-400"
-      >
-        Add a plant
-      </button>
+  <body class="min-h-screen bg-stone-50 text-stone-900 antialiased">
+    <header class="sticky top-0 z-20 border-b border-emerald-700/40 bg-emerald-700 text-white shadow-sm">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-800/80 text-lg font-bold ring-1 ring-white/20"
+          >
+            F
+          </span>
+          <div>
+            <p class="text-xl font-bold tracking-tight leading-none">Floradesk</p>
+            <p class="mt-0.5 text-xs text-emerald-100">Nursery Inventory & Care</p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="open-modal"
+          class="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-emerald-900 shadow-xs transition hover:bg-emerald-50 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <span aria-hidden="true" class="text-base leading-none">+</span>
+          <span>Add a plant</span>
+        </button>
+      </div>
     </header>
-    <div class="flex flex-col px-8 py-4">
-      <h1 class="text-3xl font-bold">Table Statistics</h1>
-      <section
-        class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 px-8 py-4"
-      >
-        <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="text-sm font-medium text-stone-500">Total Species</h2>
-            <span
-              class="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-700"
-              >Catalog</span
-            >
-          </div>
-          <p
-            id="stat-total-species"
-            class="mt-3 text-2xl font-bold text-stone-900"
-          >
-            0
-          </p>
+
+    <main class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8">
+      <!-- Table Statistics -->
+      <section aria-labelledby="stats-heading" class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="stats-heading" class="text-2xl font-bold tracking-tight text-stone-900">
+            Table Statistics
+          </h2>
+          <p class="text-xs font-medium text-stone-500">Live catalog overview</p>
         </div>
 
-        <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="text-sm font-medium text-stone-500">Total Units</h2>
-            <span
-              class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800"
-              >In stock</span
+        <div
+          aria-live="polite"
+          class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          <article class="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-xs transition hover:border-stone-300">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-medium text-stone-600">Total Species</h3>
+              <span class="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-medium text-stone-700">
+                Catalog
+              </span>
+            </div>
+            <p
+              id="stat-total-species"
+              class="mt-3 text-3xl font-bold tracking-tight text-stone-900 tabular-nums"
             >
-          </div>
-          <p
-            id="stat-total-units"
-            class="mt-3 text-2xl font-bold text-stone-900"
-          >
-            0
-          </p>
-        </div>
+              0
+            </p>
+          </article>
 
-        <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="text-sm font-medium text-stone-500">Critical Stock</h2>
-            <span
-              class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800"
-              >5 or less</span
+          <article class="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-xs transition hover:border-stone-300">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-medium text-stone-600">Total Units</h3>
+              <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800 ring-1 ring-emerald-600/15">
+                In stock
+              </span>
+            </div>
+            <p
+              id="stat-total-units"
+              class="mt-3 text-3xl font-bold tracking-tight text-stone-900 tabular-nums"
             >
-          </div>
-          <p
-            id="stat-critical-stock"
-            class="mt-3 text-2xl font-bold text-stone-900"
-          >
-            0
-          </p>
-        </div>
+              0
+            </p>
+          </article>
 
-        <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
-            <h2 class="text-sm font-medium text-stone-500">Inventory Value</h2>
-            <span
-              class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800"
-              >Estimated</span
+          <article class="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-xs transition hover:border-stone-300">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-medium text-stone-600">Critical Stock</h3>
+              <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-900 ring-1 ring-amber-600/20">
+                5 or less
+              </span>
+            </div>
+            <p
+              id="stat-critical-stock"
+              class="mt-3 text-3xl font-bold tracking-tight text-stone-900 tabular-nums"
             >
-          </div>
-          <p
-            id="stat-inventory-value"
-            class="mt-3 text-2xl font-bold text-stone-900"
-          >
-            0 DH
-          </p>
+              0
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-xs transition hover:border-stone-300">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-medium text-stone-600">Inventory Value</h3>
+              <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800 ring-1 ring-emerald-600/15">
+                Estimated
+              </span>
+            </div>
+            <p
+              id="stat-inventory-value"
+              class="mt-3 text-3xl font-bold tracking-tight text-stone-900 tabular-nums"
+            >
+              0 DH
+            </p>
+          </article>
         </div>
       </section>
-    </div>
-    <section class="flex flex-col px-8 py-4 gap-4">
-      <form class="flex flex-col gap-2">
-        <label for="weather-search" class="font-bold">Weather Search</label>
-        <div class="flex gap-2 flex-1">
-          <input
-            id="weather-search"
-            class="flex-1 border px-2 py-1 rounded-2xl"
-            placeholder="search for any plant you want"
-          />
-          <button
-            id="weather-submit"
-            class="bg-green-500 font-bold text-white px-2 py-1 rounded-2xl"
-          >
-            search
-          </button>
-        </div>
-      </form>
-      
-      <div id="weather-card" class="flex justify-center items-center"></div>
-    </section>
-    <div>
-      <section class="flex flex-col px-8 py-4 gap-4">
-        <h1 class="text-3xl font-bold">All Plants</h1>
-        <form class="flex flex-col gap-2">
-          <label for="filter-plant" class="font-bold"> Search </label>
-          <div class="flex gap-2 flex-1">
+
+      <!-- Weather Search -->
+      <section
+        aria-labelledby="weather-heading"
+        class="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-xs sm:p-6"
+      >
+        <form class="flex flex-col gap-3">
+          <div>
+            <label for="weather-search" class="text-base font-bold text-stone-900">
+              Weather Search
+            </label>
+            <p id="weather-heading" class="sr-only">Weather Search</p>
+            <p class="text-xs text-stone-500">
+              Check local weather conditions for plant care and placement.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2.5 sm:flex-row">
             <input
-              id="filter-plant"
-              class="flex-1 border px-2 py-1 rounded-2xl"
-              placeholder="search for any plant you want"
+              type="search"
+              id="weather-search"
+              class="flex-1 rounded-xl border border-stone-300 bg-stone-50/60 px-3.5 py-2 text-sm text-stone-900 placeholder:text-stone-400 transition focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+              placeholder="Search city or plant climate..."
             />
-            <div>
-              <select id="plant-catg" class=" px-2 py-1 border  rounded-2xl border-green-500">
-                <option>category</option>
-              </select>
-              <button
-                class="bg-green-500 font-bold text-white px-2 py-1 rounded-2xl"
-              >
-                reset
-              </button>
+            <button
+              type="submit"
+              id="weather-submit"
+              class="rounded-xl bg-emerald-600 px-5 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-emerald-700 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+            >
+              Search
+            </button>
+          </div>
+        </form>
+
+        <div
+          id="weather-card"
+          aria-live="polite"
+          class="mt-4 flex min-h-12 items-center justify-center"
+        ></div>
+      </section>
+
+      <!-- All Plants -->
+      <section aria-labelledby="plants-heading" class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="plants-heading" class="text-2xl font-bold tracking-tight text-stone-900">
+            All Plants
+          </h2>
+        </div>
+
+        <form class="rounded-2xl border border-stone-200/90 bg-white p-4 shadow-xs sm:p-5">
+          <div class="flex flex-col gap-3 lg:flex-row lg:items-end">
+            <div class="flex flex-1 flex-col gap-1.5">
+              <label for="filter-plant" class="text-sm font-semibold text-stone-700">
+                Search Catalog
+              </label>
+              <input
+                type="search"
+                id="filter-plant"
+                class="w-full rounded-xl border border-stone-300 bg-stone-50/60 px-3.5 py-2 text-sm text-stone-900 placeholder:text-stone-400 transition focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                placeholder="Search by name, scientific name, or care..."
+              />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex flex-col gap-1">
+                <label for="sort-catg" class="text-xs font-medium text-stone-500">
+                  Category
+                </label>
+                <select
+                  id="sort-catg"
+                  class="rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                > <option value="">All</option></select>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="sort-alpha" class="text-xs font-medium text-stone-500">
+                  Alphabetical
+                </label>
+                <select
+                  id="sort-alpha"
+                  class="rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                >
+                  <option value="AtoZ">A to Z</option>
+                  <option value="ZtoA">Z to A</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="sort-price" class="text-xs font-medium text-stone-500">
+                  Price
+                </label>
+                <select
+                  id="sort-price"
+                  class="rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                >
+                  <option value="high">High to Low</option>
+                  <option value="low">Low to High</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <span class="text-xs font-medium text-transparent select-none" aria-hidden="true">
+                  Reset
+                </span>
+                <button
+                  type="reset"
+                  class="rounded-xl border border-stone-300 bg-stone-100 px-4 py-2 text-sm font-semibold text-stone-700 transition hover:bg-stone-200 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+                >
+                  Reset
+                </button>
+              </div>
             </div>
           </div>
         </form>
 
         <div
           id="cards"
-          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          aria-live="polite"
+          class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
         ></div>
       </section>
-    </div>
+    </main>
+
+    <footer class="mt-12 border-t border-stone-200 bg-white">
+      <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-stone-500 sm:flex-row sm:px-6 lg:px-8">
+        <p>Floradesk Nursery Manager</p>
+        <p>Inventory & plant care workspace</p>
+      </div>
+    </footer>
+
+    <!-- Create Plant Modal -->
     <dialog
       hidden
       id="modal"
-      class="m-auto w-full max-w-md rounded-xl flex flex-col gap-4 bg-white p-6 shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-xs"
+      aria-labelledby="modal-title"
+      class="m-auto w-full max-w-lg rounded-2xl border border-stone-200 bg-white p-0 text-stone-900 shadow-2xl backdrop:bg-stone-950/55 backdrop:backdrop-blur-xs"
     >
-      <div class="flex items-center justify-between border-b pb-3">
-        <h3 class="text-lg font-semibold text-gray-900">Create a Plant</h3>
+      <div class="flex items-center justify-between border-b border-stone-200 px-6 py-4">
+        <h3 id="modal-title" class="text-lg font-semibold text-stone-900">
+          Create a Plant
+        </h3>
       </div>
 
-      <form id="plant-form" class="flex flex-col gap-3" novalidate>
+      <form id="plant-form" class="flex flex-col gap-4 p-6" novalidate>
         <div class="flex flex-col items-center">
           <label
             id="upload-img"
-            class="w-full cursor-pointer text-center p-4 rounded-2xl border-2 border-dashed border-gray-300 hover:border-green-500"
             for="upload"
+            class="flex w-full cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-stone-300 bg-stone-50/70 p-5 text-center transition hover:border-emerald-600 hover:bg-emerald-50/40"
           >
-            <div class="flex flex-col justify-center items-center">
-              <svg
-                id="IconImage"
-                xmlns="http://www.w3.org/2000/svg"
-                class="size-24 fill-green-600"
-                viewBox="0 0 640 640"
-              >
-                <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
-                <path
-                  d="M160 96C124.7 96 96 124.7 96 160L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 160C544 124.7 515.3 96 480 96L160 96zM224 176C250.5 176 272 197.5 272 224C272 250.5 250.5 272 224 272C197.5 272 176 250.5 176 224C197.5 176 224 176zM368 288C376.4 288 384.1 292.4 388.5 299.5L476.5 443.5C481 450.9 481.2 460.2 477 467.8C472.8 475.4 464.7 480 456 480L184 480C175.1 480 166.8 475 162.7 467.1C158.6 459.2 159.2 449.6 164.3 442.3L220.3 362.3C224.8 355.9 232.1 352.1 240 352.1C247.9 352.1 255.2 355.9 259.7 362.3L286.1 400.1L347.5 299.6C351.9 292.5 359.6 288.1 368 288.1z"
-                />
-              </svg>
-              <span class="text-sm text-gray-500">upload image</span>
-            </div>
+            <svg
+              id="IconImage"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              class="size-16 fill-emerald-600"
+              viewBox="0 0 640 640"
+            >
+              <!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+              <path
+                d="M160 96C124.7 96 96 124.7 96 160L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 160C544 124.7 515.3 96 480 96L160 96zM224 176C250.5 176 272 197.5 272 224C272 250.5 250.5 272 224 272C197.5 272 176 250.5 176 224C197.5 176 224 176zM368 288C376.4 288 384.1 292.4 388.5 299.5L476.5 443.5C481 450.9 481.2 460.2 477 467.8C472.8 475.4 464.7 480 456 480L184 480C175.1 480 166.8 475 162.7 467.1C158.6 459.2 159.2 449.6 164.3 442.3L220.3 362.3C224.8 355.9 232.1 352.1 240 352.1C247.9 352.1 255.2 355.9 259.7 362.3L286.1 400.1L347.5 299.6C351.9 292.5 359.6 288.1 368 288.1z"
+              />
+            </svg>
+            <span class="mt-2 text-sm font-medium text-stone-700">Upload plant photo</span>
+            <span class="mt-0.5 text-xs text-stone-500">PNG, JPG, or WEBP</span>
           </label>
           <input id="upload" name="image" type="file" accept="image/*" hidden />
-          <p id="upload-error" class="hidden text-xs text-red-600 mt-1">
+          <p id="upload-error" role="alert" class="mt-1.5 hidden text-xs font-medium text-red-600">
             Please upload an image.
           </p>
         </div>
 
-        <div class="flex flex-col gap-1.5">
-          <label for="name-input" class="text-sm font-medium text-gray-700"
-            >Name</label
-          >
-          <input
-            type="text"
-            id="name-input"
-            name="name"
-            class="rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20"
-          />
-          <p id="name-error" class="hidden text-xs text-red-600 error">
-            Please enter a valid name.
-          </p>
-        </div>
-
-        <div class="flex flex-col gap-1.5">
-          <label
-            for="scientific-name-input"
-            class="text-sm font-medium text-gray-700"
-            >Scientific Name</label
-          >
-          <input
-            type="text"
-            id="scientific-name-input"
-            name="scientificName"
-            class="rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20"
-          />
-          <p
-            id="scientific-name-error"
-            class="hidden text-xs text-red-600 error"
-          >
-            Please enter a valid scientific name.
-          </p>
-        </div>
-
-        <div class="flex flex-col gap-1.5">
-          <label for="category-input" class="text-sm font-medium text-gray-700"
-            >Category</label
-          >
-          <input
-            type="text"
-            id="category-input"
-            name="category"
-            class="rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20"
-          />
-          <p id="category-error" class="hidden text-xs text-red-600 error">
-            Please enter a valid category.
-          </p>
-        </div>
-
-        <div class="flex flex-col gap-1.5">
-          <label
-            for="exposition-input"
-            class="text-sm font-medium text-gray-700"
-            >Exposition</label
-          >
-          <input
-            type="text"
-            id="exposition-input"
-            name="exposition"
-            class="rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20"
-          />
-          <p id="exposition-error" class="hidden text-xs text-red-600 error">
-            Please enter a valid exposition.
-          </p>
-        </div>
-
-        <div class="flex flex-col gap-1.5">
-          <label for="watering-input" class="text-sm font-medium text-gray-700"
-            >Watering</label
-          >
-          <input
-            type="text"
-            id="watering-input"
-            name="watering"
-            class="rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20"
-          />
-          <p id="watering-error" class="hidden text-xs text-red-600 error">
-            Please enter a valid watering level.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div class="flex flex-col gap-1.5">
-            <label
-              for="quantity-input"
-              class="text-sm font-medium text-gray-700"
-              >Quantity</label
-            >
+            <label for="name-input" class="text-sm font-medium text-stone-700">
+              Name
+            </label>
+            <input
+              type="text"
+              id="name-input"
+              name="name"
+              class="rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            />
+            <p id="name-error" role="alert" class="error hidden text-xs font-medium text-red-600">
+              Please enter a valid name.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="scientific-name-input" class="text-sm font-medium text-stone-700">
+              Scientific Name
+            </label>
+            <input
+              type="text"
+              id="scientific-name-input"
+              name="scientificName"
+              class="rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 italic transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            />
+            <p id="scientific-name-error" role="alert" class="error hidden text-xs font-medium text-red-600">
+              Please enter a valid scientific name.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="category-input" class="text-sm font-medium text-stone-700">
+              Category
+            </label>
+            <input
+              type="text"
+              id="category-input"
+              name="category"
+              class="rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            />
+            <p id="category-error" role="alert" class="error hidden text-xs font-medium text-red-600">
+              Please enter a valid category.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="exposition-input" class="text-sm font-medium text-stone-700">
+              Exposition
+            </label>
+            <input
+              type="text"
+              id="exposition-input"
+              name="exposition"
+              class="rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            />
+            <p id="exposition-error" role="alert" class="error hidden text-xs font-medium text-red-600">
+              Please enter a valid exposition.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="watering-input" class="text-sm font-medium text-stone-700">
+              Watering
+            </label>
+            <input
+              type="text"
+              id="watering-input"
+              name="watering"
+              class="rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+            />
+            <p id="watering-error" role="alert" class="error hidden text-xs font-medium text-red-600">
+              Please enter a valid watering level.
+            </p>
+          </div>
+        </div>
+
+        <fieldset class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <legend class="sr-only">Stock and pricing</legend>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="quantity-input" class="text-sm font-medium text-stone-700">
+              Quantity
+            </label>
             <input
               type="number"
               id="quantity-input"
               name="quantity"
               min="0"
-              class="rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20"
+              class="rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 tabular-nums transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
             />
-            <p id="quantity-error" class="hidden text-xs text-red-600 error">
+            <p id="quantity-error" role="alert" class="error hidden text-xs font-medium text-red-600">
               Please enter a valid quantity.
             </p>
           </div>
 
           <div class="flex flex-col gap-1.5">
-            <label for="price-input" class="text-sm font-medium text-gray-700"
-              >Price</label
-            >
+            <label for="price-input" class="text-sm font-medium text-stone-700">
+              Price (DH)
+            </label>
             <input
               type="number"
               id="price-input"
               name="price"
               min="0"
               step="0.01"
-              class="rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:border-green-500 focus:outline-none focus:ring-2 focus:ring-green-500/20"
+              class="rounded-xl border border-stone-300 px-3.5 py-2 text-sm text-stone-900 tabular-nums transition focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
             />
-            <p id="price-error" class="hidden text-xs text-red-600 error">
+            <p id="price-error" role="alert" class="error hidden text-xs font-medium text-red-600">
               Please enter a valid price.
             </p>
           </div>
-        </div>
+        </fieldset>
 
-        <div class="mt-4 flex justify-end gap-2">
+        <div class="mt-2 flex justify-end gap-2.5 border-t border-stone-100 pt-4">
           <button
             type="button"
             id="close-modal"
-            class="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200"
+            class="rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 transition hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-500"
           >
             Cancel
           </button>
           <button
             type="submit"
             id="confirm-modal"
-            class="rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white hover:bg-green-700"
+            class="rounded-xl bg-emerald-600 px-5 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-emerald-700 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
           >
             Confirm
           </button>
